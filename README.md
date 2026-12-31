@@ -74,7 +74,7 @@ Each finding has a location, the heuristic or criterion violated, evidence, a se
 
 Use it to find unclear words, missing feedback and dead ends before you spend time with real participants. It cannot tell you what people want, feel or would really do.
 
-It needs [Node.js](https://nodejs.org) 18 or later, Chrome or Edge, and Playwright (`npm install --no-save playwright` in the project folder; the skill asks first). The tools live in [ucd-usertest/tools](ucd-usertest/tools).
+It needs [Node.js](https://nodejs.org) 18 or later, Chrome or Edge, and Playwright (`npm install --no-save playwright` in the project folder, or in a normal folder on your computer if the project is in Google Drive, OneDrive or Dropbox; the skill asks first). The tools live in [ucd-usertest/tools](ucd-usertest/tools).
 
 ## Installation
 
