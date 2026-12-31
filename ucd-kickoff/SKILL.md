@@ -5,7 +5,7 @@ description: Start or onboard a UX project into the UCD toolkit. Runs a short in
 
 # UCD kickoff
 
-Create the project brief that the other blocks (`ucd-research`, `ucd-personas`, `ucd-flows`, `ucd-wireframes`, `ucd-hifi`, `ucd-audit`, `ucd-status`, `ucd-figma-connect`) build on. Works for any product; assume nothing about the domain.
+Create the project brief that the other blocks (`ucd-research`, `ucd-personas`, `ucd-flows`, `ucd-wireframes`, `ucd-hifi`, `ucd-audit`, `ucd-usertest`, `ucd-status`, `ucd-figma-connect`) build on. Works for any product; assume nothing about the domain.
 
 ## 1. Look before asking
 
@@ -96,6 +96,7 @@ Invite the user to share files, folders, URLs or Figma links. For each one:
 | Wireframes | | ux/04-wireframes/ | |
 | Hi-fi | | ux/05-hifi/ | |
 | Audit | | ux/06-audit/ | |
+| User test (AI) | | ux/07-usertest/ | |
 ## Open questions
 ```
 

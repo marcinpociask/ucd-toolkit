@@ -1,0 +1,21 @@
+{
+  "title": "Library loan, first test",
+  "url": "../../../prototype/index.html",
+  "viewport": { "width": 402, "height": 874, "mobile": true },
+  "maxSteps": 30,
+  "allow": [],
+  "personas": [
+    {
+      "id": "ola",
+      "name": "Ola",
+      "color": "#c2502f",
+      "tasks": [
+        {
+          "title": "Keep the book longer",
+          "text": "You are halfway through the bird book and it has to go back soon. You would like to keep it two more weeks.",
+          "ask": ["When does the book have to be back now, and how do you know?", "Was there anything you looked for and did not find?"]
+        }
+      ]
+    }
+  ]
+}

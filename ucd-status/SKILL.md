@@ -6,12 +6,12 @@ description: Shows where a project stands in the UCD toolkit and what to do next
 # UCD status
 
 1. Read `ux/PROJECT.md`. If it does not exist, say so, list any UX material you can find in the working directory, and suggest `ucd-kickoff` to onboard the project. Stop there.
-2. Check each stage folder (`ux/01-research/` … `ux/06-audit/`) against the Stage status table. Correct the table where files and status disagree, and tell the user what you changed.
+2. Check each stage folder (`ux/01-research/` … `ux/07-usertest/`) against the Stage status table. Briefs written before the user test block have no row for it; add one only if the folder exists. Correct the table where files and status disagree, and tell the user what you changed.
 3. Report as a table: stage, status, key outputs (as links), last updated.
 4. Flag:
    - Downstream work older than the upstream work it depends on (e.g. personas revised after flows were written)
    - Outputs carrying many `[assumption]` markers that later stages rely on
-   - Audit findings of severity 3–4 still open
+   - Audit and AI user test findings of severity 3–4 still open
    - Open questions in the brief that block the next stage
    - Stages marked "exists outside toolkit" whose note says something is thin or missing; name the block that would fill it
    - Screens listed as "not designed" in `ux/03-flows/screen-inventory.md`
