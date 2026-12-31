@@ -1,0 +1,20 @@
+{
+  "headline": "The main result in one sentence",
+  "summary": "Who did what, how it ended, and the pattern behind the problems.",
+  "findings": [
+    {
+      "title": "The confirmation does not show the new date",
+      "severity": 3,
+      "confidence": "Stronger",
+      "personas": ["ola"],
+      "challenges": ["OLA-C1"],
+      "what": "What happened and why it matters to this person.",
+      "fix": "One concrete change.",
+      "evidence": [{ "run": 1, "persona": "ola", "n": 7 }]
+    }
+  ],
+  "first": ["Show the new date in the confirmation."],
+  "works": ["What worked, with the step that shows it."],
+  "limits": ["What this test could not show."],
+  "realPeople": ["A task or a neutral question to try with real people."]
+}

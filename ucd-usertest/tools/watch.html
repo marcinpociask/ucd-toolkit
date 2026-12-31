@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Persona test, live</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<style>body{margin:0;padding:12px clamp(8px,2vw,24px) 32px;background:#0b0d0f;color:#eef1f4;color-scheme:dark;font:16px/1.5 system-ui,sans-serif}</style></head>
+<body><div id="players"></div><script src="player.js"></script><script>
+(async()=>{let view;const tick=async()=>{try{const d=await(await fetch('data.json')).json();document.title=d.meta.title+', live';view??=UCDPlayer(document.getElementById('players'),d.meta,(p,s)=>`shots/${p}/${s}`);view.feed(d.events);view.offline(false)}catch{view?.offline(true)}setTimeout(tick,1000)};tick()})()
+</script></body></html>
