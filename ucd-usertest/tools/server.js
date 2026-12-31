@@ -75,7 +75,7 @@ class Persona {
   async settle() { await this.page.waitForLoadState('load', { timeout: 8000 }).catch(() => {}); await this.page.waitForTimeout(500); }
   async shot() {
     const buf = await this.page.screenshot(), f = `step-${String(++this.shots).padStart(3, '0')}.png`;
-    fs.writeFileSync(path.join(this.dir, 'shots', f), buf); this.same = this.last?.equals(buf); this.last = buf; return f;
+    fs.writeFileSync(path.join(this.dir, 'shots', f), buf); this.same = this.last?.equals(buf); this.last = buf; this.seen = f; return f;
   }
   save(e) {
     this.ev.push({ n: this.ev.length + 1, task: this.T, time: new Date().toISOString(), ...e });
@@ -132,13 +132,14 @@ class Persona {
     if (c === 'scroll') { const up = a[0] === 'up'; await this.page.mouse.move(W / 2, H / 2); if (vp.mobile) await this.page.evaluate(([x, y, d]) => { let e = document.elementFromPoint(x, y); while (e && !(e.scrollHeight > e.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(e).overflowY))) e = e.parentElement; (e || document.scrollingElement).scrollBy(0, d); }, [W / 2, H / 2, (up ? -.6 : .6) * H]); else await this.page.mouse.wheel(0, (up ? -.6 : .6) * H); return this.record({ kind: 'scroll', dir: up ? 'up' : 'down', why: a[1] }); }
     if (c === 'problem') {
       const [x, y, w, h] = nums(4); if ([x, y, w, h].some(isNaN) || !a[5]) return 'Use: problem X Y WIDTH HEIGHT "what is unclear or wrong" "[card] or [inference] what it does to this person" (X Y is the top left corner)';
-      const shot = await this.shot(); this.save({ kind: 'problem', box: [x / W, y / H, w / W, h / H], what: a[4], effect: a[5], shot, page: await this.page.title().catch(() => ''), address: this.page.url() });
-      return 'Problem saved with a screenshot. Carry on.';
+      // The screenshot the agent judged. A new one could miss a message that has already disappeared.
+      const shot = this.seen; this.save({ kind: 'problem', box: [x / W, y / H, w / W, h / H], what: a[4], effect: a[5], shot, page: await this.page.title().catch(() => ''), address: this.page.url() });
+      return 'Problem saved with the last screenshot. Carry on.';
     }
     if (c === 'done' || c === 'giveup') {
       if (!a[0]) return `Use: ${c} "why you think so"`; this.save({ kind: c, text: a[0] });
       const ask = this.def.tasks[this.T].ask || []; if (!ask.length) return this.next();
-      this.mode = 'ask'; return 'Before the next task, answer these in one go with answer "...":\n' + ask.map((q, i) => `${i + 1}. ${q}`).join('\n');
+      this.mode = 'ask'; return 'Now answer these in one go with answer "...":\n' + ask.map((q, i) => `${i + 1}. ${q}`).join('\n');
     }
     return 'Commands: start, look, tap, drag, type, key, scroll, back, wait, problem, done, giveup, answer';
   }
