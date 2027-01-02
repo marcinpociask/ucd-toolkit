@@ -115,7 +115,8 @@ class Persona {
     if (this.steps >= maxSteps && !['problem', 'done', 'giveup'].includes(c)) return 'Step limit reached. Finish with done or giveup.';
     if (c === 'look') return this.record({ kind: 'look' });
     if (c === 'wait') { await this.page.waitForTimeout(Math.max(1, Math.min(10, +a[0] || 3)) * 1000); return this.record({ kind: 'wait' }); }
-    if (c === 'back') { await this.page.goBack({ timeout: 5000 }).catch(() => {}); return this.record({ kind: 'back', act: 'Go back', why: a[0] }); }
+    // Going back from the first page would leave the prototype, so come forward again.
+    if (c === 'back') { await this.page.goBack({ timeout: 5000 }).catch(() => {}); if (this.page.url() === 'about:blank') await this.page.goForward({ timeout: 5000 }).catch(() => {}); return this.record({ kind: 'back', act: 'Go back', why: a[0] }); }
     if (c === 'tap') {
       const [x, y] = nums(2); if (!inside(x, y) || !a[3]) return 'Use: tap X Y "short action, 2 to 5 words" "what you expect and why"';
       const u = await this.under(x, y); await (vp.mobile ? this.page.touchscreen.tap(x, y) : this.page.mouse.click(x, y));
