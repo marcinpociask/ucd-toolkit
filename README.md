@@ -65,8 +65,9 @@ Each finding has a location, the heuristic or criterion violated, evidence, a se
 
 ## The AI persona test
 
-`/ucd-usertest` answers a different question from the audit: could this person finish this task, and where would they hesitate? It needs a clickable prototype (an HTML file or a test address) and one or more personas.
+`/ucd-usertest` answers a different question from the audit: could this person finish this task, and where would they hesitate? It needs a clickable prototype (an HTML file, a test address or a Figma prototype) and one or more personas.
 
+- A Figma prototype is turned into a clickable copy first, because Figma asks for a sign-in. The Figma file is only read, never changed.
 - Each persona is a separate agent with its own browser. It sees only screenshots, decides one action at a time and says why.
 - All personas run at the same time. A split-screen page on your computer shows every phone or window with a cursor, the current action and the reason.
 - Every problem is saved with a screenshot and a frame around the element.

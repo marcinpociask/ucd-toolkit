@@ -23,7 +23,7 @@ Ask the questions below as a clickable form with the AskUserQuestion tool. Skip 
 
 | Question | Options | Multi-select |
 |---|---|---|
-| What should the personas use? | HTML prototype in this project · Address of a test site · Figma screens, no prototype yet · Screenshots only | no |
+| What should the personas use? | HTML prototype in this project · Address of a test site · Figma prototype or screens · Screenshots only | no |
 | Which screen size? | Phone · Tablet · Desktop | no |
 | How many runs per persona? | 1, a first look · 2, shows which problems come back (Recommended) · 3 | no |
 
@@ -32,8 +32,22 @@ Ask the questions below as a clickable form with the AskUserQuestion tool. Skip 
 ## 1. Get a clickable prototype
 
 - **HTML file or test address:** use it as it is.
-- **Figma screens only:** offer to build a simple HTML prototype from exports of the screens (SVG or PNG), with the links and states the tasks need. Take links from the Figma prototype or `ux/03-flows/`. Compare each screen with its Figma frame before the test. Never change the Figma file for a test.
+- **Figma prototype:** Figma asks for a sign-in, so the personas get a clickable copy. Make it as described below.
+- **Figma screens without links:** offer to build a simple HTML prototype from exports of the screens (SVG or PNG), with the links and states the tasks need. Take the links from `ux/03-flows/`. Compare each screen with its Figma frame before the test. Never change the Figma file for a test.
 - **Screenshots only:** see "Without a prototype" below.
+
+### Copy a Figma prototype
+
+This needs a Figma connection that can run plugin code (`use_figma` in the Figma MCP server, `figma_execute` in Figma Console MCP) and export pictures. If there is none, suggest `/ucd-figma-connect`. Everything here only reads the Figma file.
+
+1. **Links.** Put the page id, and the first screen if the page has several flows, in the two constants at the top of `tools/figma-read.js` and run that code in the file. Do not edit the skill's own copy. Save the result, unchanged, as `figma/figma.json` in the test folder. If the app saved a long result to a file itself, copy that file. For a large prototype, read one flow at a time.
+2. **Pictures.** Export the whole page as one PNG at full size (`get_screenshot` with a `maxDimension` of 65536) to `figma/images/`. Name it after its id with `-` for `:`, such as `12-34.png`. If the page is too large, export its sections or screens the same way.
+3. **Build.** `node "<skill folder>/tools/figma-build.js" "<test folder>/figma/figma.json" "<test folder>/figma/images" "<test folder>/prototype"`. Add `--size 402x874` when the first screen is higher than the device; longer screens then scroll. If the tool lists missing pictures, such as overlays, export those by their id and run it again.
+4. **Check.** Open `prototype/overview.html`, which shows every screen with its links drawn on it, and compare it with Figma. Then set `url` in `run.json` to `prototype/index.html`, and `viewport` to the size the tool printed. A second flow has the address `prototype/index.html?start=1`, which a persona can have as its own `url`.
+
+The copy follows links between screens, overlays, back and close links, and screens that change after a delay. It is made of pictures, so typing, hover effects, variables, swipes, component states that change on tap, and content that scrolls inside a screen do not work. The tool lists the ones it finds. Put those in `moderator.md`, and if a task needs one, ask the user to add a screen for it in Figma. After a change in Figma, make a new copy in a new folder.
+
+### Any prototype
 
 Put `data-not-built` on elements that people may tap but nobody has built. The tools then tell the agent that this is a limit of the prototype, not a problem with the design.
 
